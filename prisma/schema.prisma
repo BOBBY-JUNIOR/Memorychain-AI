@@ -1,0 +1,39 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+model Memory {
+  id             String   @id @default(uuid())
+  content        String
+  category       String   @default("general")
+  importanceScore Float   @default(0.5)
+  embedding      Unsupported("vector(1536)")?
+  walrusBlobId   String?
+  suiObjectId    String?
+  suiTxDigest    String?
+  ownerWallet    String?
+  verified       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([ownerWallet])
+  @@index([category])
+  @@map("memories")
+}
+
+model ChatSession {
+  id        String   @id @default(uuid())
+  wallet    String?
+  messages  Json     @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("chat_sessions")
+}

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 224 20% 6%;
+    --foreground: 210 20% 92%;
+    --card: 224 20% 9%;
+    --card-foreground: 210 20% 92%;
+    --border: 224 15% 14%;
+    --input: 224 15% 14%;
+    --ring: 217 100% 60%;
+    --primary: 217 100% 60%;
+    --primary-foreground: 224 20% 6%;
+    --secondary: 260 60% 55%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 224 15% 14%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 217 100% 60%;
+    --accent-foreground: 224 20% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 92%;
+    --radius: 0.625rem;
+
+    --font-display: 'Syne', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Syne', system-ui, sans-serif;
+    background-image:
+      radial-gradient(at 20% 10%, hsla(217,100%,60%,0.06) 0px, transparent 60%),
+      radial-gradient(at 80% 0%, hsla(260,100%,60%,0.04) 0px, transparent 50%),
+      radial-gradient(at 0% 80%, hsla(217,100%,50%,0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: hsla(217, 100%, 60%, 0.3);
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsla(224, 20%, 9%, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsla(217, 100%, 60%, 0.1);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px hsla(217, 100%, 60%, 0.15), 0 0 60px hsla(217, 100%, 60%, 0.05);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 20px hsla(260, 100%, 60%, 0.15), 0 0 60px hsla(260, 100%, 60%, 0.05);
+  }
+
+  .chain-text {
+    background: linear-gradient(135deg, hsl(217, 100%, 70%), hsl(260, 100%, 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .memory-card {
+    @apply glass rounded-xl p-4 transition-all duration-300;
+  }
+  .memory-card:hover {
+    border-color: hsla(217, 100%, 60%, 0.25);
+    box-shadow: 0 0 30px hsla(217, 100%, 60%, 0.08);
+  }
+
+  .mono {
+    font-family: 'DM Mono', monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsla(217,100%,60%,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: hsla(217,100%,60%,0.5); }
+
+/* Chat message animations */
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.message-in { animation: message-in 0.25s ease-out; }
+
+/* Typing indicator */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot:nth-child(1) { animation: typing-dot 1.2s ease infinite; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.2s ease 0.2s infinite; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.2s ease 0.4s infinite; }
